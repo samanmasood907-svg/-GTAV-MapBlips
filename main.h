@@ -39,8 +39,8 @@ IMPORT void nativeInit(UINT64 hash);
 IMPORT void nativePush64(UINT64 val);
 IMPORT PUINT64 nativeCall();
 
-static void WAIT(DWORD time) { scriptWait(time); }
 IMPORT void scriptWait(DWORD time);
+static void WAIT(DWORD time) { scriptWait(time); }
 IMPORT void keyboardHandlerRegister(void(*handler)(DWORD, WORD, BYTE, BOOL, BOOL, BOOL, BOOL));
 IMPORT void keyboardHandlerUnregister(void(*handler)(DWORD, WORD, BYTE, BOOL, BOOL, BOOL, BOOL));
 
