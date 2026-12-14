@@ -1,0 +1,26 @@
+name: Build ASI Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download ScriptHookV SDK
+        run: git clone --depth 1 https://github.com sdk_repo
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile MapBlips.asi
+        run: cl /O2 /LD /EHsc MapBlips.cpp /I sdk_repo/SDK /link sdk_repo/SDK/lib/ScriptHookV.lib /OUT:MapBlips.asi
+
+      - name: Upload ASI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MapBlips-ASI
+          path: MapBlips.asi
