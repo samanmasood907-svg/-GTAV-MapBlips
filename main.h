@@ -28,12 +28,11 @@ typedef int ColourIndex;
 typedef int Sphere;
 typedef int ScrHandle;
 
-#define IMPORT __declspec(dllimport)
+#define IMPORT extern "C" __declspec(dllimport)
 
 IMPORT void scriptRegister(HMODULE module, void(*LP_SCRIPT_MAIN)());
 IMPORT void scriptRegisterAdditionalThread(HMODULE module, void(*LP_SCRIPT_MAIN)());
 IMPORT void scriptUnregister(HMODULE module);
-IMPORT void scriptUnregister(void(*LP_SCRIPT_MAIN)());
 
 IMPORT void nativeInit(UINT64 hash);
 IMPORT void nativePush64(UINT64 val);
